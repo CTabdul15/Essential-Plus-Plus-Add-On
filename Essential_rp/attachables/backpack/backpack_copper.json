@@ -1,0 +1,40 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:attachable": {
+        "description": {
+            "identifier": "es:backpack_copper",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/models/backpack/backpack_copper"
+            },
+            "geometry": {
+                "default": "geometry.es_backpack"
+            },
+            "render_controllers": ["controller.render.es_backpack"],
+            "animations": {
+                "off_hand": "animation.es_backpack.off_hand",
+                "main_hand": "animation.es_backpack.main_hand",
+                "first_person": "animation.es_backpack.first_person",
+                "hidden": "animation.es_backpack.hidden"
+            },
+            "scripts": {
+                "animate": [
+                    {
+                        "off_hand": "c.item_slot == 'off_hand' && !c.is_first_person"
+                    },
+                    {
+                        "main_hand": "c.item_slot == 'main_hand' && !c.is_first_person"
+                    },
+                    {
+                        "first_person": "c.item_slot == 'main_hand' && c.is_first_person"
+                    },
+                    {
+                        "hidden": "c.item_slot == 'off_hand' && c.is_first_person"
+                    }
+                ]
+            }
+        }
+    }
+}

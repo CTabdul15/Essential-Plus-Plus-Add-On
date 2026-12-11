@@ -1,0 +1,31 @@
+{
+    "format_version": "1.21.130",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "es:backpack_upgrade_diamond"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "ddd",
+            "dtd",
+            "ddd"
+        ],
+        "key": {
+            "d": {
+                "item": "minecraft:diamond"
+            },
+            "t": {
+                "item": "es:backpack_template"
+            }
+        },
+        "unlock": {
+            "context": "AlwaysUnlocked"
+        },
+        "result": {
+            "item": "es:backpack_upgrade_diamond",
+            "count": 1
+        }
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "es:chunk_outline",
+            "materials": {
+                "default": "entity_emissive_alpha"
+            },
+            "textures": {
+                "default": "textures/entity/chunk_outline/chunk_outline"
+            },
+            "geometry": {
+                "default": "geometry.es.chunk_outline"
+            },
+            "render_controllers": [
+                "controller.render.default"
+            ]
+        }
+    }
+}

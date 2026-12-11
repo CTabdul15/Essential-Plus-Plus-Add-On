@@ -1,0 +1,1999 @@
+{
+	"namespace": "hud",
+	"hud_title_text/title_frame": {
+		"bindings": [
+			{
+				"binding_name": "#hud_title_text_string"
+			},
+			{
+				"binding_type": "view",
+				"source_property_name": "(((#hud_title_text_string - '§e§s§h') = #hud_title_text_string) and ((#hud_title_text_string - 'esdv:') = #hud_title_text_string) and ((#hud_title_text_string - 'estt:') = #hud_title_text_string))",
+				"target_property_name": "#visible"
+			}
+		]
+	},
+	"root_panel": {
+		"modifications": [
+			{
+				"array_name": "controls",
+				"operation": "insert_back",
+				"value": [
+					{
+						"es_compass@hud.es_compass": {}
+					},
+					{
+						"es_dv@hud.es_dv": {}
+					},
+					{
+						"es_toast@hud.es_toast": {}
+					}
+				]
+			}
+		]
+	},
+	"es_compass": {
+		"type": "panel",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 5,
+		"offset": "$offset",
+		"variables": [
+			{
+				"requires": "$touch",
+				"$offset": [
+					0,
+					21
+				]
+			},
+			{
+				"requires": "(not $touch)",
+				"$offset": [
+					0,
+					3
+				]
+			}
+		],
+		"controls": [
+			{
+				"bar": {
+					"type": "label",
+					"text": "#text",
+					"size": [
+						"default",
+						"default"
+					],
+					"anchor_from": "top_middle",
+					"anchor_to": "top_middle",
+					"offset": [
+						0,
+						8
+					],
+					"layer": 2,
+					"shadow": true,
+					"localize": false,
+					"text_alignment": "center",
+					"font_scale_factor": 1,
+					"controls": [
+						{
+							"es_title_data": {
+								"type": "panel",
+								"size": [
+									0,
+									0
+								],
+								"property_bag": {
+									"#preserved_text": ""
+								},
+								"bindings": [
+									{
+										"binding_name": "#hud_title_text_string"
+									},
+									{
+										"binding_name": "#hud_title_text_string",
+										"binding_name_override": "#preserved_text",
+										"binding_condition": "visibility_changed"
+									},
+									{
+										"binding_type": "view",
+										"source_property_name": "(not (#hud_title_text_string = #preserved_text) and not ((#hud_title_text_string - '§e§s§h') = #hud_title_text_string))",
+										"target_property_name": "#visible"
+									}
+								]
+							}
+						},
+						{
+							"bg": {
+								"type": "image",
+								"texture": "textures/ui/hud_tip_text_background",
+								"size": [
+									"100% + 10px",
+									"100% + 5px"
+								],
+								"alpha": 0.7,
+								"layer": -1,
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_title_data",
+										"source_property_name": "(not ((#preserved_text - '§e§s§h') = ''))",
+										"target_property_name": "#visible"
+									}
+								]
+							}
+						},
+						{
+							"pointer": {
+								"type": "image",
+								"texture": "textures/ui/compass_pointer",
+								"size": [
+									7,
+									4
+								],
+								"anchor_from": "top_middle",
+								"anchor_to": "bottom_middle",
+								"offset": [
+									0,
+									-1
+								],
+								"layer": 2,
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_title_data",
+										"source_property_name": "(not ((#preserved_text - '§e§s§h') = ''))",
+										"target_property_name": "#visible"
+									}
+								]
+							}
+						}
+					],
+					"bindings": [
+						{
+							"binding_type": "view",
+							"source_control_name": "es_title_data",
+							"source_property_name": "(#preserved_text - '§e§s§h')",
+							"target_property_name": "#text"
+						}
+					]
+				}
+			},
+			{
+				"details": {
+					"type": "label",
+					"text": "#text",
+					"size": [
+						"default",
+						"default"
+					],
+					"anchor_from": "top_middle",
+					"anchor_to": "top_middle",
+					"offset": [
+						0,
+						24
+					],
+					"layer": 2,
+					"shadow": true,
+					"localize": false,
+					"text_alignment": "center",
+					"font_scale_factor": 0.75,
+					"controls": [
+						{
+							"es_subtitle_data": {
+								"type": "panel",
+								"size": [
+									0,
+									0
+								],
+								"property_bag": {
+									"#preserved_text": ""
+								},
+								"bindings": [
+									{
+										"binding_name": "#hud_subtitle_text_string"
+									},
+									{
+										"binding_name": "#hud_subtitle_text_string",
+										"binding_name_override": "#preserved_text",
+										"binding_condition": "visibility_changed"
+									},
+									{
+										"binding_type": "view",
+										"source_property_name": "(not (#hud_subtitle_text_string = #preserved_text) and not ((#hud_subtitle_text_string - '§e§s§d') = #hud_subtitle_text_string))",
+										"target_property_name": "#visible"
+									}
+								]
+							}
+						},
+						{
+							"bg": {
+								"type": "image",
+								"texture": "textures/ui/hud_tip_text_background",
+								"size": [
+									"100% + 10px",
+									"100% + 5px"
+								],
+								"alpha": 0.7,
+								"layer": -1,
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_subtitle_data",
+										"source_property_name": "(not ((#preserved_text - '§e§s§d') = ''))",
+										"target_property_name": "#visible"
+									}
+								]
+							}
+						}
+					],
+					"bindings": [
+						{
+							"binding_type": "view",
+							"source_control_name": "es_subtitle_data",
+							"source_property_name": "(#preserved_text - '§e§s§d')",
+							"target_property_name": "#text"
+						}
+					]
+				}
+			}
+		]
+	},
+	"hud_title_text/subtitle_frame": {
+		"bindings": [
+			{
+				"binding_name": "#hud_subtitle_text_string"
+			},
+			{
+				"binding_name": "#hud_title_text_string"
+			},
+			{
+				"binding_type": "view",
+				"source_property_name": "(((#hud_subtitle_text_string - '§e§s§d') = #hud_subtitle_text_string) and ((#hud_title_text_string - 'esdv:') = #hud_title_text_string) and ((#hud_title_text_string - 'estt:') = #hud_title_text_string))",
+				"target_property_name": "#visible"
+			}
+		]
+	},
+	"es_glint_up": {
+		"anim_type": "alpha",
+		"easing": "in_out_sine",
+		"duration": 1.1,
+		"from": 0.18,
+		"to": 0.62,
+		"next": "@hud.es_glint_down"
+	},
+	"es_glint_down": {
+		"anim_type": "alpha",
+		"easing": "in_out_sine",
+		"duration": 1.1,
+		"from": 0.62,
+		"to": 0.18,
+		"next": "@hud.es_glint_up"
+	},
+	"es_dv": {
+		"type": "panel",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 6,
+		"controls": [
+			{
+				"es_dv_latch": {
+					"type": "panel",
+					"size": [
+						0,
+						0
+					],
+					"property_bag": {
+						"#preserved_text": ""
+					},
+					"bindings": [
+						{
+							"binding_name": "#hud_title_text_string"
+						},
+						{
+							"binding_name": "#hud_title_text_string",
+							"binding_name_override": "#preserved_text",
+							"binding_condition": "visibility_changed"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(not (#hud_title_text_string = #preserved_text) and not ((#hud_title_text_string - 'esdv:') = #hud_title_text_string))",
+							"target_property_name": "#visible"
+						}
+					]
+				}
+			},
+			{
+				"es_dv_calc": {
+					"type": "panel",
+					"size": [
+						0,
+						0
+					],
+					"property_bag": {
+						"#p": "",
+						"#hi": "",
+						"#ht": "",
+						"#ci": "",
+						"#ct": "",
+						"#li": "",
+						"#lt": "",
+						"#bi": "",
+						"#bt": "",
+						"#oi": "",
+						"#ot": "",
+						"#of": "",
+						"#mt": "",
+						"#at": "",
+						"#oc": "",
+						"#ox": "",
+						"#hx": "",
+						"#cx": "",
+						"#lx": "",
+						"#bx": "",
+						"#h_on": false,
+						"#c_on": false,
+						"#l_on": false,
+						"#b_on": false,
+						"#o_on": false,
+						"#h_glint": false,
+						"#c_glint": false,
+						"#l_glint": false,
+						"#b_glint": false,
+						"#o_full": false,
+						"#o_strip": false,
+						"#o_full_glint": false,
+						"#o_strip_glint": false,
+						"#of_on": false
+					},
+					"bindings": [
+						{
+							"binding_type": "view",
+							"source_control_name": "es_dv_latch",
+							"source_property_name": "#preserved_text",
+							"target_property_name": "#p"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.61s' * #p) - ('%.5s' * #p)) - '~')",
+							"target_property_name": "#hi"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.73s' * #p) - ('%.61s' * #p)) - '~')",
+							"target_property_name": "#ht"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.129s' * #p) - ('%.73s' * #p)) - '~')",
+							"target_property_name": "#ci"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.141s' * #p) - ('%.129s' * #p)) - '~')",
+							"target_property_name": "#ct"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.197s' * #p) - ('%.141s' * #p)) - '~')",
+							"target_property_name": "#li"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.209s' * #p) - ('%.197s' * #p)) - '~')",
+							"target_property_name": "#lt"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.265s' * #p) - ('%.209s' * #p)) - '~')",
+							"target_property_name": "#bi"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.277s' * #p) - ('%.265s' * #p)) - '~')",
+							"target_property_name": "#bt"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.333s' * #p) - ('%.277s' * #p)) - '~')",
+							"target_property_name": "#oi"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.345s' * #p) - ('%.333s' * #p)) - '~')",
+							"target_property_name": "#ot"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.349s' * #p) - ('%.345s' * #p)) - '~')",
+							"target_property_name": "#of"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.361s' * #p) - ('%.349s' * #p)) - '~')",
+							"target_property_name": "#mt"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.373s' * #p) - ('%.361s' * #p)) - '~')",
+							"target_property_name": "#at"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.377s' * #p) - ('%.373s' * #p)) - '~')",
+							"target_property_name": "#oc"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.381s' * #p) - ('%.377s' * #p)) - '~')",
+							"target_property_name": "#ox"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.385s' * #p) - ('%.381s' * #p)) - '~')",
+							"target_property_name": "#hx"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.389s' * #p) - ('%.385s' * #p)) - '~')",
+							"target_property_name": "#cx"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.393s' * #p) - ('%.389s' * #p)) - '~')",
+							"target_property_name": "#lx"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.397s' * #p) - ('%.393s' * #p)) - '~')",
+							"target_property_name": "#bx"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(not (#hi = ''))",
+							"target_property_name": "#h_on"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(not (#ci = ''))",
+							"target_property_name": "#c_on"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(not (#li = ''))",
+							"target_property_name": "#l_on"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(not (#bi = ''))",
+							"target_property_name": "#b_on"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(not (#oi = ''))",
+							"target_property_name": "#o_on"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((not (#hi = '')) and (not (#hx = '')))",
+							"target_property_name": "#h_glint"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((not (#ci = '')) and (not (#cx = '')))",
+							"target_property_name": "#c_glint"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((not (#li = '')) and (not (#lx = '')))",
+							"target_property_name": "#l_glint"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((not (#bi = '')) and (not (#bx = '')))",
+							"target_property_name": "#b_glint"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((not (#oi = '')) and (#oc = ''))",
+							"target_property_name": "#o_full"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((not (#oi = '')) and (not (#oc = '')))",
+							"target_property_name": "#o_strip"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((not (#oi = '')) and (#oc = '') and (not (#ox = '')))",
+							"target_property_name": "#o_full_glint"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((not (#oi = '')) and (not (#oc = '')) and (not (#ox = '')))",
+							"target_property_name": "#o_strip_glint"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(not (#of = ''))",
+							"target_property_name": "#of_on"
+						}
+					]
+				}
+			},
+			{
+				"left": {
+					"type": "stack_panel",
+					"orientation": "horizontal",
+					"size": [
+						"100%c",
+						22
+					],
+					"anchor_from": "bottom_middle",
+					"anchor_to": "bottom_right",
+					"offset": [
+						-94,
+						0
+					],
+					"controls": [
+						{
+							"es_dv_head": {
+								"type": "panel",
+								"size": [
+									20,
+									22
+								],
+								"visible": false,
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_dv_calc",
+										"source_property_name": "#h_on",
+										"target_property_name": "#visible"
+									}
+								],
+								"controls": [
+									{
+										"items": {
+											"type": "panel",
+											"size": [
+												16,
+												16
+											],
+											"offset": [
+												0,
+												-1
+											],
+											"layer": 1,
+											"controls": [
+												{
+													"icon": {
+														"type": "image",
+														"texture": "#texture",
+														"property_bag": {
+															"#texture": "textures/ui/empty_armor_slot_helmet"
+														},
+														"size": [
+															16,
+															16
+														],
+														"visible": false,
+														"bindings": [
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#hi",
+																"target_property_name": "#texture"
+															},
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#h_on",
+																"target_property_name": "#visible"
+															}
+														],
+														"layer": 1
+													}
+												},
+												{
+													"glint": {
+														"type": "image",
+														"texture": "#texture",
+														"property_bag": {
+															"#texture": "textures/ui/empty_armor_slot_helmet"
+														},
+														"size": [
+															16,
+															16
+														],
+														"visible": false,
+														"grayscale": true,
+														"color": [
+															0.62,
+															0.32,
+															1.0
+														],
+														"alpha": "@hud.es_glint_up",
+														"bindings": [
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#hi",
+																"target_property_name": "#texture"
+															},
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#h_glint",
+																"target_property_name": "#visible"
+															}
+														],
+														"layer": 2
+													}
+												}
+											]
+										}
+									},
+									{
+										"num": {
+											"type": "label",
+											"text": "#text",
+											"property_bag": {
+												"#text": ""
+											},
+											"localize": false,
+											"shadow": true,
+											"bindings": [
+												{
+													"binding_type": "view",
+													"source_control_name": "es_dv_calc",
+													"source_property_name": "#ht",
+													"target_property_name": "#text"
+												}
+											],
+											"anchor_from": "bottom_right",
+											"anchor_to": "bottom_right",
+											"offset": [
+												0,
+												-1
+											],
+											"font_scale_factor": 0.75,
+											"layer": 30
+										}
+									}
+								]
+							}
+						},
+						{
+							"es_dv_chest": {
+								"type": "panel",
+								"size": [
+									20,
+									22
+								],
+								"visible": false,
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_dv_calc",
+										"source_property_name": "#c_on",
+										"target_property_name": "#visible"
+									}
+								],
+								"controls": [
+									{
+										"items": {
+											"type": "panel",
+											"size": [
+												16,
+												16
+											],
+											"offset": [
+												0,
+												-1
+											],
+											"layer": 1,
+											"controls": [
+												{
+													"icon": {
+														"type": "image",
+														"texture": "#texture",
+														"property_bag": {
+															"#texture": "textures/ui/empty_armor_slot_helmet"
+														},
+														"size": [
+															16,
+															16
+														],
+														"visible": false,
+														"bindings": [
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#ci",
+																"target_property_name": "#texture"
+															},
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#c_on",
+																"target_property_name": "#visible"
+															}
+														],
+														"layer": 1
+													}
+												},
+												{
+													"glint": {
+														"type": "image",
+														"texture": "#texture",
+														"property_bag": {
+															"#texture": "textures/ui/empty_armor_slot_helmet"
+														},
+														"size": [
+															16,
+															16
+														],
+														"visible": false,
+														"grayscale": true,
+														"color": [
+															0.62,
+															0.32,
+															1.0
+														],
+														"alpha": "@hud.es_glint_up",
+														"bindings": [
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#ci",
+																"target_property_name": "#texture"
+															},
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#c_glint",
+																"target_property_name": "#visible"
+															}
+														],
+														"layer": 2
+													}
+												}
+											]
+										}
+									},
+									{
+										"num": {
+											"type": "label",
+											"text": "#text",
+											"property_bag": {
+												"#text": ""
+											},
+											"localize": false,
+											"shadow": true,
+											"bindings": [
+												{
+													"binding_type": "view",
+													"source_control_name": "es_dv_calc",
+													"source_property_name": "#ct",
+													"target_property_name": "#text"
+												}
+											],
+											"anchor_from": "bottom_right",
+											"anchor_to": "bottom_right",
+											"offset": [
+												0,
+												-1
+											],
+											"font_scale_factor": 0.75,
+											"layer": 30
+										}
+									}
+								]
+							}
+						},
+						{
+							"gap": {
+								"type": "panel",
+								"size": [
+									4,
+									22
+								],
+								"visible": false,
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_dv_calc",
+										"source_property_name": "#of_on",
+										"target_property_name": "#visible"
+									}
+								]
+							}
+						},
+						{
+							"es_dv_offhand": {
+								"type": "panel",
+								"size": [
+									22,
+									22
+								],
+								"visible": false,
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_dv_calc",
+										"source_property_name": "#of_on",
+										"target_property_name": "#visible"
+									}
+								],
+								"controls": [
+									{
+										"inner": {
+											"type": "panel",
+											"size": [
+												22,
+												22
+											],
+											"offset": [
+												0,
+												-2
+											],
+											"controls": [
+												{
+													"cap_l": {
+														"type": "image",
+														"texture": "textures/ui/hotbar_start_cap",
+														"size": [
+															1,
+															22
+														],
+														"anchor_from": "left_middle",
+														"anchor_to": "left_middle",
+														"layer": 1
+													}
+												},
+												{
+													"slot": {
+														"type": "image",
+														"texture": "textures/ui/hotbar_4",
+														"size": [
+															20,
+															22
+														],
+														"layer": 1
+													}
+												},
+												{
+													"cap_r": {
+														"type": "image",
+														"texture": "textures/ui/hotbar_end_cap",
+														"size": [
+															1,
+															22
+														],
+														"anchor_from": "right_middle",
+														"anchor_to": "right_middle",
+														"layer": 1
+													}
+												},
+												{
+													"items": {
+														"type": "panel",
+														"size": [
+															16,
+															16
+														],
+														"layer": 2,
+														"controls": [
+															{
+																"icon": {
+																	"type": "image",
+																	"texture": "#texture",
+																	"property_bag": {
+																		"#texture": "textures/ui/empty_armor_slot_helmet"
+																	},
+																	"size": [
+																		16,
+																		16
+																	],
+																	"visible": false,
+																	"bindings": [
+																		{
+																			"binding_type": "view",
+																			"source_control_name": "es_dv_calc",
+																			"source_property_name": "#oi",
+																			"target_property_name": "#texture"
+																		},
+																		{
+																			"binding_type": "view",
+																			"source_control_name": "es_dv_calc",
+																			"source_property_name": "#o_full",
+																			"target_property_name": "#visible"
+																		}
+																	],
+																	"layer": 1
+																}
+															},
+															{
+																"icon_strip": {
+																	"type": "image",
+																	"texture": "#texture",
+																	"property_bag": {
+																		"#texture": "textures/ui/empty_armor_slot_helmet"
+																	},
+																	"size": [
+																		16,
+																		16
+																	],
+																	"visible": false,
+																	"bindings": [
+																		{
+																			"binding_type": "view",
+																			"source_control_name": "es_dv_calc",
+																			"source_property_name": "#oi",
+																			"target_property_name": "#texture"
+																		},
+																		{
+																			"binding_type": "view",
+																			"source_control_name": "es_dv_calc",
+																			"source_property_name": "#o_strip",
+																			"target_property_name": "#visible"
+																		}
+																	],
+																	"layer": 1,
+																	"uv": [
+																		0,
+																		0
+																	],
+																	"uv_size": [
+																		16,
+																		16
+																	]
+																}
+															},
+															{
+																"glint": {
+																	"type": "image",
+																	"texture": "#texture",
+																	"property_bag": {
+																		"#texture": "textures/ui/empty_armor_slot_helmet"
+																	},
+																	"size": [
+																		16,
+																		16
+																	],
+																	"visible": false,
+																	"grayscale": true,
+																	"color": [
+																		0.62,
+																		0.32,
+																		1.0
+																	],
+																	"alpha": "@hud.es_glint_up",
+																	"bindings": [
+																		{
+																			"binding_type": "view",
+																			"source_control_name": "es_dv_calc",
+																			"source_property_name": "#oi",
+																			"target_property_name": "#texture"
+																		},
+																		{
+																			"binding_type": "view",
+																			"source_control_name": "es_dv_calc",
+																			"source_property_name": "#o_full_glint",
+																			"target_property_name": "#visible"
+																		}
+																	],
+																	"layer": 2
+																}
+															},
+															{
+																"glint_strip": {
+																	"type": "image",
+																	"texture": "#texture",
+																	"property_bag": {
+																		"#texture": "textures/ui/empty_armor_slot_helmet"
+																	},
+																	"size": [
+																		16,
+																		16
+																	],
+																	"visible": false,
+																	"grayscale": true,
+																	"color": [
+																		0.62,
+																		0.32,
+																		1.0
+																	],
+																	"alpha": "@hud.es_glint_up",
+																	"bindings": [
+																		{
+																			"binding_type": "view",
+																			"source_control_name": "es_dv_calc",
+																			"source_property_name": "#oi",
+																			"target_property_name": "#texture"
+																		},
+																		{
+																			"binding_type": "view",
+																			"source_control_name": "es_dv_calc",
+																			"source_property_name": "#o_strip_glint",
+																			"target_property_name": "#visible"
+																		}
+																	],
+																	"layer": 2,
+																	"uv": [
+																		0,
+																		0
+																	],
+																	"uv_size": [
+																		16,
+																		16
+																	]
+																}
+															}
+														]
+													}
+												},
+												{
+													"num": {
+														"type": "label",
+														"text": "#text",
+														"property_bag": {
+															"#text": ""
+														},
+														"localize": false,
+														"shadow": true,
+														"bindings": [
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#ot",
+																"target_property_name": "#text"
+															}
+														],
+														"anchor_from": "bottom_right",
+														"anchor_to": "bottom_right",
+														"offset": [
+															-1,
+															-1
+														],
+														"font_scale_factor": 0.75,
+														"layer": 30
+													}
+												}
+											]
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			},
+			{
+				"right": {
+					"type": "stack_panel",
+					"orientation": "horizontal",
+					"size": [
+						"100%c",
+						22
+					],
+					"anchor_from": "bottom_middle",
+					"anchor_to": "bottom_left",
+					"offset": [
+						94,
+						0
+					],
+					"controls": [
+						{
+							"es_dv_legs": {
+								"type": "panel",
+								"size": [
+									20,
+									22
+								],
+								"visible": false,
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_dv_calc",
+										"source_property_name": "#l_on",
+										"target_property_name": "#visible"
+									}
+								],
+								"controls": [
+									{
+										"items": {
+											"type": "panel",
+											"size": [
+												16,
+												16
+											],
+											"offset": [
+												0,
+												-1
+											],
+											"layer": 1,
+											"controls": [
+												{
+													"icon": {
+														"type": "image",
+														"texture": "#texture",
+														"property_bag": {
+															"#texture": "textures/ui/empty_armor_slot_helmet"
+														},
+														"size": [
+															16,
+															16
+														],
+														"visible": false,
+														"bindings": [
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#li",
+																"target_property_name": "#texture"
+															},
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#l_on",
+																"target_property_name": "#visible"
+															}
+														],
+														"layer": 1
+													}
+												},
+												{
+													"glint": {
+														"type": "image",
+														"texture": "#texture",
+														"property_bag": {
+															"#texture": "textures/ui/empty_armor_slot_helmet"
+														},
+														"size": [
+															16,
+															16
+														],
+														"visible": false,
+														"grayscale": true,
+														"color": [
+															0.62,
+															0.32,
+															1.0
+														],
+														"alpha": "@hud.es_glint_up",
+														"bindings": [
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#li",
+																"target_property_name": "#texture"
+															},
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#l_glint",
+																"target_property_name": "#visible"
+															}
+														],
+														"layer": 2
+													}
+												}
+											]
+										}
+									},
+									{
+										"num": {
+											"type": "label",
+											"text": "#text",
+											"property_bag": {
+												"#text": ""
+											},
+											"localize": false,
+											"shadow": true,
+											"bindings": [
+												{
+													"binding_type": "view",
+													"source_control_name": "es_dv_calc",
+													"source_property_name": "#lt",
+													"target_property_name": "#text"
+												}
+											],
+											"anchor_from": "bottom_right",
+											"anchor_to": "bottom_right",
+											"offset": [
+												0,
+												-1
+											],
+											"font_scale_factor": 0.75,
+											"layer": 30
+										}
+									}
+								]
+							}
+						},
+						{
+							"es_dv_feet": {
+								"type": "panel",
+								"size": [
+									20,
+									22
+								],
+								"visible": false,
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_dv_calc",
+										"source_property_name": "#b_on",
+										"target_property_name": "#visible"
+									}
+								],
+								"controls": [
+									{
+										"items": {
+											"type": "panel",
+											"size": [
+												16,
+												16
+											],
+											"offset": [
+												0,
+												-1
+											],
+											"layer": 1,
+											"controls": [
+												{
+													"icon": {
+														"type": "image",
+														"texture": "#texture",
+														"property_bag": {
+															"#texture": "textures/ui/empty_armor_slot_helmet"
+														},
+														"size": [
+															16,
+															16
+														],
+														"visible": false,
+														"bindings": [
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#bi",
+																"target_property_name": "#texture"
+															},
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#b_on",
+																"target_property_name": "#visible"
+															}
+														],
+														"layer": 1
+													}
+												},
+												{
+													"glint": {
+														"type": "image",
+														"texture": "#texture",
+														"property_bag": {
+															"#texture": "textures/ui/empty_armor_slot_helmet"
+														},
+														"size": [
+															16,
+															16
+														],
+														"visible": false,
+														"grayscale": true,
+														"color": [
+															0.62,
+															0.32,
+															1.0
+														],
+														"alpha": "@hud.es_glint_up",
+														"bindings": [
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#bi",
+																"target_property_name": "#texture"
+															},
+															{
+																"binding_type": "view",
+																"source_control_name": "es_dv_calc",
+																"source_property_name": "#b_glint",
+																"target_property_name": "#visible"
+															}
+														],
+														"layer": 2
+													}
+												}
+											]
+										}
+									},
+									{
+										"num": {
+											"type": "label",
+											"text": "#text",
+											"property_bag": {
+												"#text": ""
+											},
+											"localize": false,
+											"shadow": true,
+											"bindings": [
+												{
+													"binding_type": "view",
+													"source_control_name": "es_dv_calc",
+													"source_property_name": "#bt",
+													"target_property_name": "#text"
+												}
+											],
+											"anchor_from": "bottom_right",
+											"anchor_to": "bottom_right",
+											"offset": [
+												0,
+												-1
+											],
+											"font_scale_factor": 0.75,
+											"layer": 30
+										}
+									}
+								]
+							}
+						}
+					]
+				}
+			}
+		],
+		"bindings": [
+			{
+				"binding_name": "#hotbar_visible",
+				"binding_name_override": "#visible"
+			}
+		]
+	},
+	"es_dv_slot": {
+		"type": "panel",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 20,
+		"controls": [
+			{
+				"es_dvs_latch": {
+					"type": "panel",
+					"size": [
+						0,
+						0
+					],
+					"property_bag": {
+						"#preserved_text": ""
+					},
+					"bindings": [
+						{
+							"binding_name": "#hud_title_text_string"
+						},
+						{
+							"binding_name": "#hud_title_text_string",
+							"binding_name_override": "#preserved_text",
+							"binding_condition": "visibility_changed"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(not (#hud_title_text_string = #preserved_text) and not ((#hud_title_text_string - 'esdv:') = #hud_title_text_string))",
+							"target_property_name": "#visible"
+						}
+					]
+				}
+			},
+			{
+				"es_dvs_calc": {
+					"type": "panel",
+					"size": [
+						0,
+						0
+					],
+					"property_bag": {
+						"#p": "",
+						"#hi": "",
+						"#ht": "",
+						"#ci": "",
+						"#ct": "",
+						"#li": "",
+						"#lt": "",
+						"#bi": "",
+						"#bt": "",
+						"#oi": "",
+						"#ot": "",
+						"#of": "",
+						"#mt": "",
+						"#at": "",
+						"#oc": "",
+						"#ox": "",
+						"#hx": "",
+						"#cx": "",
+						"#lx": "",
+						"#bx": ""
+					},
+					"bindings": [
+						{
+							"binding_type": "view",
+							"source_control_name": "es_dvs_latch",
+							"source_property_name": "#preserved_text",
+							"target_property_name": "#p"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.61s' * #p) - ('%.5s' * #p)) - '~')",
+							"target_property_name": "#hi"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.73s' * #p) - ('%.61s' * #p)) - '~')",
+							"target_property_name": "#ht"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.129s' * #p) - ('%.73s' * #p)) - '~')",
+							"target_property_name": "#ci"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.141s' * #p) - ('%.129s' * #p)) - '~')",
+							"target_property_name": "#ct"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.197s' * #p) - ('%.141s' * #p)) - '~')",
+							"target_property_name": "#li"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.209s' * #p) - ('%.197s' * #p)) - '~')",
+							"target_property_name": "#lt"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.265s' * #p) - ('%.209s' * #p)) - '~')",
+							"target_property_name": "#bi"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.277s' * #p) - ('%.265s' * #p)) - '~')",
+							"target_property_name": "#bt"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.333s' * #p) - ('%.277s' * #p)) - '~')",
+							"target_property_name": "#oi"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.345s' * #p) - ('%.333s' * #p)) - '~')",
+							"target_property_name": "#ot"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.349s' * #p) - ('%.345s' * #p)) - '~')",
+							"target_property_name": "#of"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.361s' * #p) - ('%.349s' * #p)) - '~')",
+							"target_property_name": "#mt"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.373s' * #p) - ('%.361s' * #p)) - '~')",
+							"target_property_name": "#at"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.377s' * #p) - ('%.373s' * #p)) - '~')",
+							"target_property_name": "#oc"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.381s' * #p) - ('%.377s' * #p)) - '~')",
+							"target_property_name": "#ox"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.385s' * #p) - ('%.381s' * #p)) - '~')",
+							"target_property_name": "#hx"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.389s' * #p) - ('%.385s' * #p)) - '~')",
+							"target_property_name": "#cx"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.393s' * #p) - ('%.389s' * #p)) - '~')",
+							"target_property_name": "#lx"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.397s' * #p) - ('%.393s' * #p)) - '~')",
+							"target_property_name": "#bx"
+						}
+					]
+				}
+			},
+			{
+				"held": {
+					"type": "panel",
+					"size": [
+						"100%",
+						"100%"
+					],
+					"property_bag": {
+						"#sel": false,
+						"#dur": 0
+					},
+					"bindings": [
+						{
+							"binding_name": "#slot_selected",
+							"binding_name_override": "#sel",
+							"binding_type": "collection",
+							"binding_collection_name": "$hotbar_collection_name"
+						},
+						{
+							"binding_name": "#item_durability_total_amount",
+							"binding_name_override": "#dur",
+							"binding_type": "collection",
+							"binding_collection_name": "$hotbar_collection_name"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#sel and (not (#dur = 0)))",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"num": {
+								"type": "label",
+								"text": "#text",
+								"property_bag": {
+									"#text": ""
+								},
+								"localize": false,
+								"shadow": true,
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_dvs_calc",
+										"source_property_name": "#mt",
+										"target_property_name": "#text"
+									}
+								],
+								"anchor_from": "top_middle",
+								"anchor_to": "bottom_middle",
+								"font_scale_factor": 0.75,
+								"layer": 2
+							}
+						}
+					]
+				}
+			},
+			{
+				"arrows": {
+					"type": "panel",
+					"size": [
+						18,
+						18
+					],
+					"bindings": [
+						{
+							"binding_name": "#item_durability_total_amount",
+							"binding_type": "collection",
+							"binding_collection_name": "$hotbar_collection_name"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((#item_durability_total_amount = 384) or (#item_durability_total_amount = 385) or (#item_durability_total_amount = 464) or (#item_durability_total_amount = 465))",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"num": {
+								"type": "label",
+								"text": "#text",
+								"property_bag": {
+									"#text": ""
+								},
+								"localize": false,
+								"shadow": true,
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_dvs_calc",
+										"source_property_name": "#at",
+										"target_property_name": "#text"
+									}
+								],
+								"anchor_from": "bottom_right",
+								"anchor_to": "bottom_right",
+								"offset": [
+									1,
+									1
+								],
+								"font_scale_factor": 0.75,
+								"layer": 2
+							}
+						}
+					]
+				}
+			}
+		]
+	},
+	"es_toast": {
+		"type": "panel",
+		"size": [
+			"100%",
+			"100%"
+		],
+		"layer": 30,
+		"controls": [
+			{
+				"es_tt_latch": {
+					"type": "panel",
+					"size": [
+						0,
+						0
+					],
+					"property_bag": {
+						"#preserved_text": ""
+					},
+					"bindings": [
+						{
+							"binding_name": "#hud_title_text_string"
+						},
+						{
+							"binding_name": "#hud_title_text_string",
+							"binding_name_override": "#preserved_text",
+							"binding_condition": "visibility_changed"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(not (#hud_title_text_string = #preserved_text) and not ((#hud_title_text_string - 'estt:') = #hud_title_text_string))",
+							"target_property_name": "#visible"
+						}
+					]
+				}
+			},
+			{
+				"es_tt_calc": {
+					"type": "panel",
+					"size": [
+						0,
+						0
+					],
+					"property_bag": {
+						"#p": "",
+						"#icon": "",
+						"#l1": "",
+						"#l2": "",
+						"#st": "",
+						"#bg": "",
+						"#on": false,
+						"#icon_on": false,
+						"#s1": false,
+						"#s2": false,
+						"#s3": false
+					},
+					"bindings": [
+						{
+							"binding_type": "view",
+							"source_control_name": "es_tt_latch",
+							"source_property_name": "#preserved_text",
+							"target_property_name": "#p"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.61s' * #p) - ('%.5s' * #p)) - '~')",
+							"target_property_name": "#icon"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.125s' * #p) - ('%.61s' * #p)) - '~')",
+							"target_property_name": "#l1"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.221s' * #p) - ('%.125s' * #p)) - '~')",
+							"target_property_name": "#l2"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.225s' * #p) - ('%.221s' * #p)) - '~')",
+							"target_property_name": "#st"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((('%.265s' * #p) - ('%.225s' * #p)) - '~')",
+							"target_property_name": "#bg"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(not (#l1 = ''))",
+							"target_property_name": "#on"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(not (#icon = ''))",
+							"target_property_name": "#icon_on"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(not (#st = 'a'))",
+							"target_property_name": "#s1"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "((not (#st = 'a')) and (not (#st = 'b')))",
+							"target_property_name": "#s2"
+						},
+						{
+							"binding_type": "view",
+							"source_property_name": "(#st = '')",
+							"target_property_name": "#s3"
+						}
+					]
+				}
+			},
+			{
+				"slide": {
+					"type": "stack_panel",
+					"orientation": "horizontal",
+					"size": [
+						"100%c",
+						32
+					],
+					"anchor_from": "top_right",
+					"anchor_to": "top_right",
+					"offset": [
+						178,
+						4
+					],
+					"visible": false,
+					"bindings": [
+						{
+							"binding_type": "view",
+							"source_control_name": "es_tt_calc",
+							"source_property_name": "#on",
+							"target_property_name": "#visible"
+						}
+					],
+					"controls": [
+						{
+							"box": {
+								"type": "image",
+								"texture": "#texture",
+								"property_bag": {
+									"#texture": "textures/cui/tile_gold"
+								},
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_tt_calc",
+										"source_property_name": "#bg",
+										"target_property_name": "#texture"
+									}
+								],
+								"keep_ratio": false,
+								"size": [
+									170,
+									32
+								],
+								"controls": [
+									{
+										"slot": {
+											"type": "image",
+											"texture": "textures/cui/solid_iconSlot",
+											"keep_ratio": false,
+											"size": [
+												22,
+												22
+											],
+											"anchor_from": "left_middle",
+											"anchor_to": "left_middle",
+											"offset": [
+												5,
+												-1
+											],
+											"layer": 1
+										}
+									},
+									{
+										"icon": {
+											"type": "image",
+											"texture": "#texture",
+											"property_bag": {
+												"#texture": "textures/ui/empty_armor_slot_helmet"
+											},
+											"size": [
+												16,
+												16
+											],
+											"visible": false,
+											"bindings": [
+												{
+													"binding_type": "view",
+													"source_control_name": "es_tt_calc",
+													"source_property_name": "#icon",
+													"target_property_name": "#texture"
+												},
+												{
+													"binding_type": "view",
+													"source_control_name": "es_tt_calc",
+													"source_property_name": "#icon_on",
+													"target_property_name": "#visible"
+												}
+											],
+											"anchor_from": "left_middle",
+											"anchor_to": "left_middle",
+											"offset": [
+												8,
+												-1
+											],
+											"layer": 2
+										}
+									},
+									{
+										"l1": {
+											"type": "label",
+											"text": "#text",
+											"property_bag": {
+												"#text": ""
+											},
+											"localize": false,
+											"shadow": false,
+											"bindings": [
+												{
+													"binding_type": "view",
+													"source_control_name": "es_tt_calc",
+													"source_property_name": "#l1",
+													"target_property_name": "#text"
+												}
+											],
+											"font_type": "MinecraftTen",
+											"font_scale_factor": 0.75,
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"offset": [
+												32,
+												5
+											],
+											"size": [
+												132,
+												"default"
+											],
+											"layer": 2
+										}
+									},
+									{
+										"l2": {
+											"type": "label",
+											"text": "#text",
+											"property_bag": {
+												"#text": ""
+											},
+											"localize": false,
+											"shadow": false,
+											"bindings": [
+												{
+													"binding_type": "view",
+													"source_control_name": "es_tt_calc",
+													"source_property_name": "#l2",
+													"target_property_name": "#text"
+												}
+											],
+											"font_scale_factor": 0.75,
+											"anchor_from": "top_left",
+											"anchor_to": "top_left",
+											"offset": [
+												32,
+												17
+											],
+											"size": [
+												132,
+												"default"
+											],
+											"layer": 2
+										}
+									}
+								]
+							}
+						},
+						{
+							"sp1": {
+								"type": "panel",
+								"size": [
+									60,
+									32
+								],
+								"visible": false,
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_tt_calc",
+										"source_property_name": "#s1",
+										"target_property_name": "#visible"
+									}
+								]
+							}
+						},
+						{
+							"sp2": {
+								"type": "panel",
+								"size": [
+									60,
+									32
+								],
+								"visible": false,
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_tt_calc",
+										"source_property_name": "#s2",
+										"target_property_name": "#visible"
+									}
+								]
+							}
+						},
+						{
+							"sp3": {
+								"type": "panel",
+								"size": [
+									62,
+									32
+								],
+								"visible": false,
+								"bindings": [
+									{
+										"binding_type": "view",
+										"source_control_name": "es_tt_calc",
+										"source_property_name": "#s3",
+										"target_property_name": "#visible"
+									}
+								]
+							}
+						}
+					]
+				}
+			}
+		]
+	},
+	"gui_hotbar_grid_item": {
+		"modifications": [
+			{
+				"array_name": "controls",
+				"operation": "insert_back",
+				"value": [
+					{
+						"es_dv_slot@hud.es_dv_slot": {}
+					}
+				]
+			}
+		]
+	},
+	"gui_hotbar_grid_item_pocket": {
+		"modifications": [
+			{
+				"array_name": "controls",
+				"operation": "insert_back",
+				"value": [
+					{
+						"es_dv_slot@hud.es_dv_slot": {}
+					}
+				]
+			}
+		]
+	}
+}

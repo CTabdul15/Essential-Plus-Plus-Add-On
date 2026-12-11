@@ -1,0 +1,18 @@
+{
+    "format_version": "1.21.130",
+    "minecraft:item": {
+        "description": {
+            "identifier": "es:backpack_button_maxed",
+            "menu_category": {
+                "category": "none"
+            }
+        },
+        "components": {
+            "minecraft:icon": "es_backpack_button_maxed",
+            "minecraft:display_name": {
+                "value": "Max Level"
+            },
+            "minecraft:max_stack_size": 1
+        }
+    }
+}

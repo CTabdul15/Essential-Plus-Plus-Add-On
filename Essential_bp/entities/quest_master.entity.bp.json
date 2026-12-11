@@ -1,0 +1,791 @@
+{
+	"format_version": "1.21.90",
+	"minecraft:entity": {
+		"description": {
+			"identifier": "es:quest_master",
+			"is_spawnable": true,
+			"is_summonable": true
+		},
+		"components": {
+			"minecraft:annotation.open_door": {},
+			"minecraft:behavior.avoid_mob_type": {
+				"entity_types": [
+					{
+						"filters": {
+							"any_of": [
+								{
+									"test": "is_family",
+									"subject": "other",
+									"value": "zombie"
+								},
+								{
+									"test": "is_family",
+									"subject": "other",
+									"value": "zombie_villager"
+								},
+								{
+									"test": "is_family",
+									"subject": "other",
+									"value": "illager"
+								},
+								{
+									"test": "is_family",
+									"subject": "other",
+									"value": "vex"
+								},
+								{
+									"test": "is_family",
+									"subject": "other",
+									"value": "zoglin"
+								}
+							]
+						},
+						"max_dist": 8,
+						"walk_speed_multiplier": 0.6,
+						"sprint_speed_multiplier": 0.6
+					}
+				],
+				"priority": 4
+			},
+			"minecraft:behavior.float": {
+				"priority": 0
+			},
+			"minecraft:behavior.hide": {
+				"duration": 30,
+				"poi_type": "bed",
+				"priority": 0,
+				"speed_multiplier": 0.8
+			},
+			"minecraft:behavior.look_at_player": {
+				"priority": 9
+			},
+			"minecraft:behavior.move_indoors": {
+				"priority": 6,
+				"speed_multiplier": 0.8,
+				"timeout_cooldown": 8
+			},
+			"minecraft:behavior.move_towards_dwelling_restriction": {
+				"speed_multiplier": 0.6,
+				"priority": 11
+			},
+			"minecraft:behavior.panic": {
+				"priority": 1,
+				"speed_multiplier": 0.6
+			},
+			"minecraft:behavior.pickup_items": {
+				"can_pickup_to_hand_or_equipment": false,
+				"goal_radius": 2,
+				"priority": 4,
+				"max_dist": 3,
+				"speed_multiplier": 0.5
+			},
+			"minecraft:behavior.random_stroll": {
+				"priority": 11,
+				"speed_multiplier": 0.6
+			},
+			"minecraft:behavior.share_items": {
+				"entity_types": [
+					{
+						"filters": {
+							"subject": "other",
+							"test": "is_family",
+							"value": "villager"
+						}
+					}
+				],
+				"goal_radius": 2,
+				"priority": 10,
+				"max_dist": 3,
+				"speed_multiplier": 0.5
+			},
+			"minecraft:breathable": {
+				"suffocate_time": 0,
+				"total_supply": 15
+			},
+			"minecraft:can_climb": {},
+			"minecraft:collision_box": {
+				"height": 1.9,
+				"width": 0.6
+			},
+			"minecraft:conditional_bandwidth_optimization": {},
+			"minecraft:damage_sensor": {
+				"triggers": [
+					{
+						"deals_damage": "no",
+						"on_damage": {
+							"event": "become_witch",
+							"filters": [
+								{
+									"subject": "other",
+									"test": "is_family",
+									"value": "lightning"
+								},
+								{
+									"operator": "!=",
+									"test": "is_difficulty",
+									"value": "peaceful"
+								}
+							]
+						}
+					},
+					{
+						"on_damage": {
+							"event": "become_zombie",
+							"filters": {
+								"all_of": [
+									{
+										"test": "has_damage",
+										"value": "fatal"
+									}
+								],
+								"any_of": [
+									{
+										"subject": "other",
+										"test": "is_family",
+										"value": "zombie"
+									},
+									{
+										"subject": "other",
+										"test": "is_family",
+										"value": "husk"
+									}
+								]
+							}
+						}
+					}
+				]
+			},
+			"minecraft:dweller": {
+				"can_find_poi": true,
+				"dwelling_type": "village",
+				"can_migrate": true,
+				"dweller_role": "inhabitant",
+				"first_founding_reward": 5,
+				"update_interval_base": 60,
+				"update_interval_variant": 40
+			},
+			"minecraft:equipment": {
+				"slot_drop_chance": [
+					{
+						"drop_chance": 0,
+						"slot": "slot.weapon.mainhand"
+					}
+				]
+			},
+			"minecraft:follow_range": {
+				"value": 128
+			},
+			"minecraft:health": {
+				"max": 20,
+				"value": 20
+			},
+			"minecraft:hide": {},
+			"minecraft:hurt_on_condition": {
+				"damage_conditions": [
+					{
+						"cause": "lava",
+						"damage_per_tick": 4,
+						"filters": {
+							"operator": "==",
+							"test": "in_lava",
+							"subject": "self",
+							"value": true
+						}
+					}
+				]
+			},
+			"minecraft:inventory": {
+				"inventory_size": 8,
+				"private": true
+			},
+			"minecraft:is_hidden_when_invisible": {},
+			"minecraft:jump.static": {},
+			"minecraft:mark_variant": {
+				"value": 0
+			},
+			"minecraft:movement": {
+				"value": 0.5
+			},
+			"minecraft:movement.basic": {},
+			"minecraft:nameable": {
+				"always_show": false,
+				"allow_name_tag_renaming": false
+			},
+			"minecraft:navigation.walk": {
+				"avoid_water": true,
+				"can_open_doors": true,
+				"can_pass_doors": true,
+				"can_path_over_water": true
+			},
+			"minecraft:persistent": {},
+			"minecraft:physics": {},
+			"minecraft:type_family": {
+				"family": [
+					"villager",
+					"mob"
+				]
+			},
+			"minecraft:pushable": {
+				"is_pushable": true,
+				"is_pushable_by_piston": true
+			},
+			"minecraft:interact": {
+				"interactions": [
+					{
+						"on_interact": {
+							"filters": {
+								"test": "is_family",
+								"subject": "other",
+								"value": "player"
+							}
+						},
+						"interact_text": "action.interact.es_quests",
+						"swing": true
+					}
+				]
+			},
+			"minecraft:ambient_sound_interval": {
+				"value": 8.0,
+				"range": 16.0,
+				"event_name": "ambient"
+			}
+		},
+		"component_groups": {
+			"es:spawn_villager_check": {
+				"minecraft:entity_sensor": {
+					"relative_range": false,
+					"subsensors": [
+						{
+							"range": [
+								32,
+								16
+							],
+							"minimum_count": 0,
+							"maximum_count": 0,
+							"event_filters": {
+								"all_of": [
+									{
+										"test": "is_in_village",
+										"subject": "self",
+										"value": true
+									},
+									{
+										"test": "is_family",
+										"subject": "other",
+										"value": "villager"
+									},
+									{
+										"test": "is_family",
+										"subject": "other",
+										"operator": "!=",
+										"value": "es_quest_master"
+									}
+								]
+							},
+							"event": "es:despawn_without_villager"
+						},
+						{
+							"range": [
+								32,
+								16
+							],
+							"minimum_count": 1,
+							"event_filters": {
+								"all_of": [
+									{
+										"test": "is_in_village",
+										"subject": "self",
+										"value": true
+									},
+									{
+										"test": "is_family",
+										"subject": "other",
+										"value": "villager"
+									},
+									{
+										"test": "is_family",
+										"subject": "other",
+										"operator": "!=",
+										"value": "es_quest_master"
+									}
+								]
+							},
+							"event": "es:finish_spawn_villager_check"
+						}
+					]
+				}
+			},
+			"es:despawn": {
+				"minecraft:instant_despawn": {}
+			},
+			"adult": {
+				"minecraft:preferred_path": {
+					"default_block_cost": 3,
+					"jump_cost": 20,
+					"preferred_path_blocks": [
+						{
+							"blocks": [
+								"grass_path"
+							],
+							"cost": 0
+						},
+						{
+							"blocks": [
+								"cobblestone",
+								"stone",
+								"granite",
+								"polished_granite",
+								"diorite",
+								"polished_diorite",
+								"andesite",
+								"polished_andesite",
+								"stone_bricks",
+								"mossy_stone_bricks",
+								"cracked_stone_bricks",
+								"chiseled_stone_bricks",
+								"sandstone",
+								"cut_sandstone",
+								"chiseled_sandstone",
+								"smooth_sandstone",
+								"mossy_cobblestone",
+								"smooth_stone_slab",
+								"sandstone_slab",
+								"cobblestone_slab",
+								"brick_slab",
+								"stone_brick_slab",
+								"quartz_slab",
+								"nether_brick_slab",
+								"red_sandstone_slab",
+								"purpur_slab",
+								"prismarine_slab",
+								"dark_prismarine_slab",
+								"prismarine_brick_slab",
+								"mossy_cobblestone_slab",
+								"smooth_sandstone_slab",
+								"red_nether_brick_slab",
+								"end_stone_brick_slab",
+								"smooth_red_sandstone_slab",
+								"polished_andesite_slab",
+								"andesite_slab",
+								"diorite_slab",
+								"polished_diorite_slab",
+								"granite_slab",
+								"polished_granite_slab",
+								"mossy_stone_brick_slab",
+								"smooth_quartz_slab",
+								"normal_stone_slab",
+								"cut_sandstone_slab",
+								"cut_red_sandstone_slab",
+								"smooth_stone_double_slab",
+								"sandstone_double_slab",
+								"cobblestone_double_slab",
+								"brick_double_slab",
+								"stone_brick_double_slab",
+								"quartz_double_slab",
+								"nether_brick_double_slab",
+								"red_sandstone_double_slab",
+								"purpur_double_slab",
+								"prismarine_double_slab",
+								"dark_prismarine_double_slab",
+								"prismarine_brick_double_slab",
+								"mossy_cobblestone_double_slab",
+								"smooth_sandstone_double_slab",
+								"red_nether_brick_double_slab",
+								"end_stone_brick_double_slab",
+								"smooth_red_sandstone_double_slab",
+								"polished_andesite_double_slab",
+								"andesite_double_slab",
+								"diorite_double_slab",
+								"polished_diorite_double_slab",
+								"granite_double_slab",
+								"polished_granite_double_slab",
+								"mossy_stone_brick_double_slab",
+								"smooth_quartz_double_slab",
+								"normal_stone_double_slab",
+								"cut_sandstone_double_slab",
+								"cut_red_sandstone_double_slab",
+								"oak_slab",
+								"spruce_slab",
+								"birch_slab",
+								"jungle_slab",
+								"acacia_slab",
+								"dark_oak_slab",
+								"oak_double_slab",
+								"spruce_double_slab",
+								"birch_double_slab",
+								"jungle_double_slab",
+								"acacia_double_slab",
+								"dark_oak_double_slab",
+								"oak_planks",
+								"spruce_planks",
+								"birch_planks",
+								"jungle_planks",
+								"acacia_planks",
+								"dark_oak_planks",
+								"brick_block",
+								"nether_brick",
+								"red_nether_brick",
+								"end_bricks",
+								"red_sandstone",
+								"cut_red_sandstone",
+								"chiseled_red_sandstone",
+								"smooth_red_sandstone",
+								"white_stained_glass",
+								"orange_stained_glass",
+								"magenta_stained_glass",
+								"light_blue_stained_glass",
+								"yellow_stained_glass",
+								"lime_stained_glass",
+								"pink_stained_glass",
+								"gray_stained_glass",
+								"light_gray_stained_glass",
+								"cyan_stained_glass",
+								"purple_stained_glass",
+								"blue_stained_glass",
+								"brown_stained_glass",
+								"green_stained_glass",
+								"red_stained_glass",
+								"black_stained_glass",
+								"glass",
+								"glowstone",
+								"prismarine",
+								"emerald_block",
+								"diamond_block",
+								"lapis_block",
+								"gold_block",
+								"redstone_block",
+								"purple_glazed_terracotta",
+								"white_glazed_terracotta",
+								"orange_glazed_terracotta",
+								"magenta_glazed_terracotta",
+								"light_blue_glazed_terracotta",
+								"yellow_glazed_terracotta",
+								"lime_glazed_terracotta",
+								"pink_glazed_terracotta",
+								"gray_glazed_terracotta",
+								"silver_glazed_terracotta",
+								"cyan_glazed_terracotta",
+								"blue_glazed_terracotta",
+								"brown_glazed_terracotta",
+								"green_glazed_terracotta",
+								"red_glazed_terracotta",
+								"black_glazed_terracotta"
+							],
+							"cost": 1
+						},
+						{
+							"blocks": [
+								"bed",
+								"lectern",
+								"composter",
+								"grindstone",
+								"blast_furnace",
+								"smoker",
+								"fletching_table",
+								"cartography_table",
+								"brewing_stand",
+								"smithing_table",
+								"cauldron",
+								"barrel",
+								"loom",
+								"stonecutter"
+							],
+							"cost": 50
+						}
+					],
+					"max_fall_blocks": 1
+				},
+				"minecraft:collision_box": {
+					"height": 1.9,
+					"width": 0.6
+				}
+			},
+			"become_zombie": {
+				"minecraft:transformation": {
+					"into": "minecraft:zombie_villager_v2",
+					"keep_level": true
+				}
+			},
+			"bed_schedule_villager": {
+				"minecraft:behavior.sleep": {
+					"priority": 3,
+					"sleep_collider_height": 0.3,
+					"sleep_collider_width": 1,
+					"sleep_y_offset": 0.6,
+					"speed_multiplier": 1.25,
+					"timeout_cooldown": 10,
+					"goal_radius": 1.5
+				},
+				"minecraft:environment_sensor": {
+					"triggers": [
+						{
+							"filters": {
+								"test": "is_daytime",
+								"value": true
+							},
+							"event": "minecraft:schedule_wander_villager"
+						}
+					]
+				}
+			},
+			"become_witch": {
+				"minecraft:transformation": {
+					"delay": 0.5,
+					"into": "minecraft:witch"
+				}
+			},
+			"minecraft:celebrate": {
+				"minecraft:behavior.celebrate_survive": {
+					"duration": 30,
+					"fireworks_interval": {
+						"range_min": 2,
+						"range_max": 7
+					},
+					"on_celebration_end_event": {
+						"event": "minecraft:stop_celebrating",
+						"target": "self"
+					},
+					"priority": 5
+				},
+				"minecraft:behavior.move_outdoors": {
+					"priority": 2,
+					"speed_multiplier": 0.8,
+					"timeout_cooldown": 8
+				}
+			},
+			"gather_schedule_villager": {
+				"minecraft:behavior.mingle": {
+					"cooldown_time": 10,
+					"duration": 30,
+					"mingle_distance": 2,
+					"mingle_partner_type": "minecraft:villager_v2",
+					"priority": 7,
+					"speed_multiplier": 0.5
+				}
+			},
+			"home_schedule_villager": {},
+			"jobless_schedule": {
+				"minecraft:environment_sensor": {
+					"triggers": [
+						{
+							"filters": {
+								"test": "is_daytime",
+								"value": true
+							},
+							"event": "minecraft:schedule_wander_villager"
+						},
+						{
+							"filters": {
+								"test": "is_daytime",
+								"value": false
+							},
+							"event": "minecraft:schedule_bed_villager"
+						}
+					]
+				}
+			},
+			"wander_schedule_villager": {
+				"minecraft:behavior.explore_outskirts": {
+					"max_wait_time": 10,
+					"speed_multiplier": 0.6,
+					"explore_dist": 6,
+					"min_dist_from_target": 2.5,
+					"priority": 9
+				},
+				"minecraft:environment_sensor": {
+					"triggers": [
+						{
+							"filters": {
+								"test": "is_daytime",
+								"value": false
+							},
+							"event": "minecraft:schedule_bed_villager"
+						}
+					]
+				}
+			},
+			"quest_master": {
+				"minecraft:type_family": {
+					"family": [
+						"villager",
+						"peasant",
+						"es_quest_master",
+						"mob"
+					]
+				}
+			}
+		},
+		"events": {
+			"es:initialize_quest_master": {
+				"add": {
+					"component_groups": [
+						"adult",
+						"quest_master",
+						"jobless_schedule"
+					]
+				}
+			},
+			"es:finish_spawn_villager_check": {
+				"remove": {
+					"component_groups": [
+						"es:spawn_villager_check"
+					]
+				}
+			},
+			"es:despawn_without_villager": {
+				"remove": {
+					"component_groups": [
+						"es:spawn_villager_check"
+					]
+				},
+				"add": {
+					"component_groups": [
+						"es:despawn"
+					]
+				}
+			},
+			"minecraft:entity_spawned": {
+				"add": {
+					"component_groups": [
+						"adult",
+						"quest_master",
+						"jobless_schedule",
+						"es:spawn_villager_check"
+					]
+				}
+			},
+			"minecraft:spawn_from_village": {
+				"add": {
+					"component_groups": [
+						"adult",
+						"quest_master",
+						"jobless_schedule",
+						"es:spawn_villager_check"
+					]
+				}
+			},
+			"minecraft:entity_transformed": {
+				"add": {
+					"component_groups": [
+						"adult",
+						"quest_master",
+						"jobless_schedule"
+					]
+				}
+			},
+			"minecraft:schedule_home_villager": {
+				"add": {
+					"component_groups": [
+						"home_schedule_villager"
+					]
+				},
+				"remove": {
+					"component_groups": [
+						"bed_schedule_villager",
+						"wander_schedule_villager",
+						"gather_schedule_villager"
+					]
+				}
+			},
+			"minecraft:schedule_bed_villager": {
+				"add": {
+					"component_groups": [
+						"bed_schedule_villager"
+					]
+				},
+				"remove": {
+					"component_groups": [
+						"home_schedule_villager",
+						"gather_schedule_villager",
+						"wander_schedule_villager",
+						"jobless_schedule"
+					]
+				}
+			},
+			"minecraft:schedule_gather_villager": {
+				"add": {
+					"component_groups": [
+						"gather_schedule_villager"
+					]
+				},
+				"remove": {
+					"component_groups": [
+						"bed_schedule_villager",
+						"wander_schedule_villager",
+						"home_schedule_villager"
+					]
+				}
+			},
+			"minecraft:schedule_wander_villager": {
+				"add": {
+					"component_groups": [
+						"wander_schedule_villager"
+					]
+				},
+				"remove": {
+					"component_groups": [
+						"home_schedule_villager",
+						"bed_schedule_villager",
+						"wander_schedule_villager",
+						"jobless_schedule"
+					]
+				}
+			},
+			"minecraft:start_celebrating": {
+				"add": {
+					"component_groups": [
+						"minecraft:celebrate"
+					]
+				}
+			},
+			"minecraft:stop_celebrating": {
+				"remove": {
+					"component_groups": [
+						"minecraft:celebrate"
+					]
+				}
+			},
+			"become_witch": {
+				"add": {
+					"component_groups": [
+						"become_witch"
+					]
+				}
+			},
+			"become_zombie": {
+				"sequence": [
+					{
+						"randomize": [
+							{
+								"add": {
+									"component_groups": [
+										"become_zombie"
+									]
+								},
+								"weight": 50
+							},
+							{
+								"weight": 50
+							}
+						],
+						"filters": {
+							"test": "is_difficulty",
+							"value": "normal"
+						}
+					},
+					{
+						"filters": {
+							"test": "is_difficulty",
+							"value": "hard"
+						},
+						"add": {
+							"component_groups": [
+								"become_zombie"
+							]
+						}
+					}
+				]
+			}
+		}
+	}
+}

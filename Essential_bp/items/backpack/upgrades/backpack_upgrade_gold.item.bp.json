@@ -1,0 +1,19 @@
+{
+    "format_version": "1.21.130",
+    "minecraft:item": {
+        "description": {
+            "identifier": "es:backpack_upgrade_gold",
+            "menu_category": {
+                "category": "items"
+            }
+        },
+        "components": {
+            "minecraft:icon": "es_backpack_upgrade_gold",
+            "minecraft:display_name": {
+                "value": "Gold Backpack Upgrade§r\n§7Upgrades a Iron Backpack\n§8Use the upgrade button in the backpack"
+            },
+            "minecraft:max_stack_size": 16,
+            "minecraft:rarity": "uncommon"
+        }
+    }
+}

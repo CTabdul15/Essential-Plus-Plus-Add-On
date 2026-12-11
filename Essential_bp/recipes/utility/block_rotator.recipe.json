@@ -1,0 +1,31 @@
+{
+    "format_version": "1.21.130",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "es:block_rotator_recipe"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "c c",
+            " i ",
+            " i "
+        ],
+        "key": {
+            "c": {
+                "item": "minecraft:copper_ingot"
+            },
+            "i": {
+                "item": "minecraft:iron_ingot"
+            }
+        },
+        "unlock": {
+            "context": "AlwaysUnlocked"
+        },
+        "result": {
+            "item": "es:block_rotator",
+            "count": 1
+        }
+    }
+}

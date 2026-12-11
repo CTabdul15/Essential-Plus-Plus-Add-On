@@ -1,0 +1,55 @@
+{
+    "format_version": "1.21.130",
+    "minecraft:block": {
+        "description": {
+            "identifier": "es:elevator",
+            "menu_category": {
+                "category": "items"
+            },
+            "states": {
+                "es:hidden": [
+                    false,
+                    true
+                ]
+            }
+        },
+        "components": {
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:display_name": "Elevator",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "elevator_side"
+                },
+                "up": {
+                    "texture": "elevator_top"
+                },
+                "down": {
+                    "texture": "elevator_side"
+                }
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 1.5
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 6
+            },
+            "minecraft:map_color": "#707480"
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('es:hidden')",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "elevator_hidden",
+                            "render_method": "alpha_test",
+                            "ambient_occlusion": false,
+                            "face_dimming": false
+                        }
+                    },
+                    "minecraft:light_dampening": 0
+                }
+            }
+        ]
+    }
+}

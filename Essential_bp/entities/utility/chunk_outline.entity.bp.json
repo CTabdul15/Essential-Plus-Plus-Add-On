@@ -1,0 +1,53 @@
+{
+    "format_version": "1.26.50",
+    "minecraft:entity": {
+        "description": {
+            "identifier": "es:chunk_outline",
+            "is_spawnable": false,
+            "is_summonable": true
+        },
+        "components": {
+            "minecraft:type_family": {
+                "family": [
+                    "es_chunk_outline",
+                    "inanimate"
+                ]
+            },
+            "minecraft:collision_box": {
+                "width": 0.1,
+                "height": 0.1
+            },
+            "minecraft:physics": {
+                "has_gravity": false,
+                "has_collision": false
+            },
+            "minecraft:knockback_resistance": {
+                "value": 1
+            },
+            "minecraft:health": {
+                "value": 1,
+                "max": 1
+            },
+            "minecraft:damage_sensor": {
+                "triggers": [
+                    {
+                        "cause": "all",
+                        "deals_damage": "no"
+                    }
+                ]
+            },
+            "minecraft:fire_immune": {},
+            "minecraft:breathable": {
+                "breathes_air": true,
+                "breathes_water": true,
+                "breathes_solids": true,
+                "suffocate_time": 0
+            },
+            "minecraft:rotation_axis_aligned": {},
+            "minecraft:nameable": {
+                "always_show": false,
+                "allow_name_tag_renaming": false
+            }
+        }
+    }
+}

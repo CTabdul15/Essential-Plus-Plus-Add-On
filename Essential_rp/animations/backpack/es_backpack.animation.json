@@ -1,0 +1,61 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.es_backpack.off_hand": {
+			"loop": true,
+			"bones": {
+				"held": {
+					"scale": 0
+				},
+				"first_person": {
+					"scale": 0
+				}
+			}
+		},
+		"animation.es_backpack.main_hand": {
+			"loop": true,
+			"bones": {
+				"worn": {
+					"scale": 0
+				},
+				"first_person": {
+					"scale": 0
+				},
+				"held": {
+					"rotation": [0, -90, 0],
+					"position": [-0.6, -2, -5]
+				}
+			}
+		},
+		"animation.es_backpack.first_person": {
+			"loop": true,
+			"bones": {
+				"worn": {
+					"scale": 0
+				},
+				"held": {
+					"scale": 0
+				},
+				"first_person": {
+					"rotation": [100, 58, -30],
+					"position": [-6, 4, -8],
+					"scale": 0.8
+				}
+			}
+		},
+		"animation.es_backpack.hidden": {
+			"loop": true,
+			"bones": {
+				"worn": {
+					"scale": 0
+				},
+				"held": {
+					"scale": 0
+				},
+				"first_person": {
+					"scale": 0
+				}
+			}
+		}
+	}
+}

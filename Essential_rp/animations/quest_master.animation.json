@@ -1,0 +1,30 @@
+{
+	"format_version": "1.8.0",
+	"animations": {
+		"animation.es_quest_master.marker": {
+			"loop": true,
+			"bones": {
+				"marker": {
+					"rotation": [
+						0,
+						"q.life_time * 90",
+						0
+					],
+					"position": [
+						0,
+						"math.sin(q.life_time * 120) * 0.6",
+						0
+					]
+				}
+			}
+		},
+		"animation.es_quest_master.marker_hidden": {
+			"loop": true,
+			"bones": {
+				"marker": {
+					"scale": 0
+				}
+			}
+		}
+	}
+}

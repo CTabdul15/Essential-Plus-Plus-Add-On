@@ -1,0 +1,23 @@
+{
+    "format_version": "1.21.130",
+    "minecraft:item": {
+        "description": {
+            "identifier": "es:backpack_netherite",
+            "menu_category": {
+                "category": "equipment"
+            }
+        },
+        "components": {
+            "minecraft:icon": "es_backpack_netherite",
+            "minecraft:display_name": {
+                "value": "Netherite Backpack§r\n§766 slots - use to open\n§8Put it in your offhand to wear it"
+            },
+            "minecraft:max_stack_size": 1,
+            "minecraft:rarity": "epic",
+            "es:backpack": {},
+            "minecraft:allow_off_hand": {
+                "value": true
+            }
+        }
+    }
+}

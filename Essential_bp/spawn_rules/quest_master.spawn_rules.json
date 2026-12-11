@@ -1,0 +1,33 @@
+{
+	"format_version": "1.8.0",
+	"minecraft:spawn_rules": {
+		"description": {
+			"identifier": "es:quest_master",
+			"population_control": "animal"
+		},
+		"conditions": [
+			{
+				"minecraft:spawns_on_surface": {},
+				"minecraft:biome_filter": {
+					"test": "has_biome_tag",
+					"value": "overworld"
+				},
+				"minecraft:weight": {
+					"default": 10
+				},
+				"minecraft:herd": {
+					"min_size": 1,
+					"max_size": 1
+				},
+				"minecraft:density_limit": {
+					"surface": 1,
+					"underground": 1
+				},
+				"minecraft:player_in_village_filter": {
+					"village_border_tolerance": 5,
+					"distance": 10
+				}
+			}
+		]
+	}
+}

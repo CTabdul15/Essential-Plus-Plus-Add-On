@@ -1,0 +1,21 @@
+{
+    "format_version": "1.26.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "es:facade",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/blocks/elevator/elevator_hidden"
+            },
+            "geometry": {
+                "default": "geometry.es.facade"
+            },
+            "render_controllers": [
+                "controller.render.default"
+            ],
+            "held_item_scale": 2.678
+        }
+    }
+}

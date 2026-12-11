@@ -1,0 +1,156 @@
+{
+    "resource_pack_name": "Essential++ Item Textures",
+    "texture_name": "atlas.items",
+    "texture_data": {
+        "fake_blocks_goggles": {
+            "textures": "textures/items/fake_blocks_goggles"
+        },
+        "excavator_hat": {
+            "textures": "textures/items/excavator_hat"
+        },
+        "menu": {
+            "textures": "textures/items/menu"
+        },
+        "flashlight_on": {
+            "textures": "textures/items/flashlight_on"
+        },
+        "flashlight": {
+            "textures": "textures/items/flashlight"
+        },
+        "netherite_helmet_with_light": {
+            "textures": "textures/items/netheriteHelmetWithLight"
+        },
+        "diamond_helmet_with_light": {
+            "textures": "textures/items/diamondHelmetWithLight"
+        },
+        "gold_helmet_with_light": {
+            "textures": "textures/items/goldHelmetWithLight"
+        },
+        "iron_helmet_with_light": {
+            "textures": "textures/items/ironHelmetWithLight"
+        },
+        "chain_helmet_with_light": {
+            "textures": "textures/items/chainHelmetWithLight"
+        },
+        "copper_helmet_with_light": {
+            "textures": "textures/items/copperHelmetWithLight"
+        },
+        "leather_helmet_with_light": {
+            "textures": "textures/items/leatherHelmetWithLight.tga"
+        },
+        "notleather_helmet_with_light": {
+            "textures": "textures/items/notLeatherHelmetWithLight"
+        },
+        "warpstone": {
+            "textures": "textures/items/warpstone"
+        },
+        "bound_scroll": {
+            "textures": "textures/items/bound_scroll"
+        },
+        "unbound_scroll": {
+            "textures": "textures/items/unbound_scroll"
+        },
+        "wooden_aiot": {
+            "textures": "textures/items/AIOTs/wooden_aiots"
+        },
+        "stone_aiot": {
+            "textures": "textures/items/AIOTs/stone_aiots"
+        },
+        "iron_aiot": {
+            "textures": "textures/items/AIOTs/iron_aiots"
+        },
+        "copper_aiot": {
+            "textures": "textures/items/AIOTs/copper_aiots"
+        },
+        "golden_aiot": {
+            "textures": "textures/items/AIOTs/golden_aiots"
+        },
+        "diamond_aiot": {
+            "textures": "textures/items/AIOTs/diamond_aiots"
+        },
+        "netherite_aiot": {
+            "textures": "textures/items/AIOTs/netherite_aiots"
+        },
+        "aiot_netherite_upgrade_smithing_template": {
+            "textures": "textures/items/AIOTs/aiot_netherite_upgrade_smithing_template"
+        },
+        "sorter": {
+            "textures": "textures/items/sorter"
+        },
+        "es_backpack_leather": {
+            "textures": "textures/items/backpack/backpack_leather"
+        },
+        "es_backpack_iron": {
+            "textures": "textures/items/backpack/backpack_iron"
+        },
+        "es_backpack_gold": {
+            "textures": "textures/items/backpack/backpack_gold"
+        },
+        "es_backpack_diamond": {
+            "textures": "textures/items/backpack/backpack_diamond"
+        },
+        "es_backpack_netherite": {
+            "textures": "textures/items/backpack/backpack_netherite"
+        },
+        "es_backpack_template": {
+            "textures": "textures/items/backpack/upgrades/backpack_template"
+        },
+        "es_backpack_upgrade_iron": {
+            "textures": "textures/items/backpack/upgrades/backpack_upgrade_iron"
+        },
+        "es_backpack_upgrade_gold": {
+            "textures": "textures/items/backpack/upgrades/backpack_upgrade_gold"
+        },
+        "es_backpack_upgrade_diamond": {
+            "textures": "textures/items/backpack/upgrades/backpack_upgrade_diamond"
+        },
+        "es_backpack_upgrade_netherite": {
+            "textures": "textures/items/backpack/upgrades/backpack_upgrade_netherite"
+        },
+        "es_xp_tome": {
+            "textures": "textures/items/xp_tome/xp_tome"
+        },
+        "es_padlock": {
+            "textures": "textures/items/padlock/padlock"
+        },
+        "es_backpack_button_sort": {
+            "textures": "textures/ui/backpack/buttons/sort"
+        },
+        "es_backpack_button_filter": {
+            "textures": "textures/ui/backpack/filter_slot"
+        },
+        "es_backpack_button_maxed": {
+            "textures": "textures/ui/backpack/buttons/maxed"
+        },
+        "es_backpack_copper": {
+            "textures": "textures/items/backpack/backpack_copper"
+        },
+        "es_backpack_upgrade_copper": {
+            "textures": "textures/items/backpack/upgrades/backpack_upgrade_copper"
+        },
+        "es_backpack_button_mode_name": {
+            "textures": "textures/ui/backpack/buttons/mode_name"
+        },
+        "es_backpack_button_mode_amount": {
+            "textures": "textures/ui/backpack/buttons/mode_amount"
+        },
+        "es_backpack_button_mode_category": {
+            "textures": "textures/ui/backpack/buttons/mode_category"
+        },
+        "plus": {
+            "textures": "textures/ui/plus"
+        },
+        "es_portal_calculator": {
+            "textures": "textures/items/es_tools/portal_calculator"
+        },
+        "es_biome_locator": {
+            "textures": "textures/items/es_tools/biome_locator"
+        },
+        "es_block_rotator": {
+            "textures": "textures/items/es_tools/block_rotator"
+        },
+        "es_enchanted_book": {
+            "textures": "textures/items/book_enchanted"
+        }
+    }
+}

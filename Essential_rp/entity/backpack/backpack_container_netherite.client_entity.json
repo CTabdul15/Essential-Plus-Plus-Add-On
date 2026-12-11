@@ -1,0 +1,18 @@
+{
+    "format_version": "1.10.0",
+    "minecraft:client_entity": {
+        "description": {
+            "identifier": "es:backpack_container_netherite",
+            "materials": {
+                "default": "entity_alphatest"
+            },
+            "textures": {
+                "default": "textures/items/backpack/backpack_netherite"
+            },
+            "geometry": {
+                "default": "geometry.es_invisible"
+            },
+            "render_controllers": ["controller.render.es_invisible"]
+        }
+    }
+}

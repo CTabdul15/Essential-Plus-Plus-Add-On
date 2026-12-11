@@ -1,0 +1,31 @@
+{
+    "namespace": "server_form",
+    "third_party_server_screen@common.base_screen": {
+        "$screen_content": "server_form.main_screen_content",
+        "button_mappings": [
+            {
+                "from_button_id": "button.menu_cancel",
+                "to_button_id": "button.menu_exit",
+                "mapping_type": "global"
+            }
+        ],
+        "load_screen_immediately": true,
+        "$screen_animations": [],
+        "$background_animations": []
+    },
+    "main_screen_content": {
+        "type": "panel",
+        "size": ["100%", "100%"],
+        "controls": [
+            {
+                "server_form_factory": {
+                    "type": "factory",
+                    "control_ids": {
+                        "long_form": "@essential_ui.long_form_router",
+                        "custom_form": "@essential_ui.modal_custom_form_router"
+                    }
+                }
+            }
+        ]
+    }
+}

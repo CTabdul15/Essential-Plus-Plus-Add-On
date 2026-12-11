@@ -1,0 +1,3 @@
+entity.es:quest_master.name=Quest Master
+item.spawn_egg.entity.es:quest_master.name=Spawn Quest Master
+action.interact.es_quests=Quests

@@ -1,0 +1,23 @@
+{
+    "format_version": "1.21.130",
+    "minecraft:item": {
+        "description": {
+            "identifier": "es:backpack_diamond",
+            "menu_category": {
+                "category": "equipment"
+            }
+        },
+        "components": {
+            "minecraft:icon": "es_backpack_diamond",
+            "minecraft:display_name": {
+                "value": "Diamond Backpack\n§r§754 slots - use to open\n§8Put it in your offhand to wear it"
+            },
+            "minecraft:max_stack_size": 1,
+            "minecraft:rarity": "rare",
+            "es:backpack": {},
+            "minecraft:allow_off_hand": {
+                "value": true
+            }
+        }
+    }
+}

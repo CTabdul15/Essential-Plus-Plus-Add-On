@@ -1,0 +1,60 @@
+{
+    "format_version": "1.21.130",
+    "minecraft:block": {
+        "description": {
+            "identifier": "es:chunk_loader",
+            "menu_category": {
+                "category": "items"
+            },
+            "states": {
+                "es:active": [
+                    false,
+                    true
+                ]
+            }
+        },
+        "components": {
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:display_name": "Chunk Loader",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "chunk_loader_side"
+                },
+                "up": {
+                    "texture": "chunk_loader_top"
+                },
+                "down": {
+                    "texture": "chunk_loader_side"
+                }
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 10
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 1200
+            },
+            "minecraft:map_color": "#1c142c",
+            "minecraft:light_emission": 10,
+            "es:chunk_loader": {}
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('es:active')",
+                "components": {
+                    "minecraft:material_instances": {
+                        "*": {
+                            "texture": "chunk_loader_side"
+                        },
+                        "up": {
+                            "texture": "chunk_loader_top_active"
+                        },
+                        "down": {
+                            "texture": "chunk_loader_side"
+                        }
+                    },
+                    "minecraft:light_emission": 14
+                }
+            }
+        ]
+    }
+}

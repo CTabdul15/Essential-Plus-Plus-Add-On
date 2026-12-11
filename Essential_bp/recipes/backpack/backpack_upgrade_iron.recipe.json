@@ -1,0 +1,31 @@
+{
+    "format_version": "1.21.130",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "es:backpack_upgrade_iron"
+        },
+        "tags": [
+            "crafting_table"
+        ],
+        "pattern": [
+            "iii",
+            "iti",
+            "iii"
+        ],
+        "key": {
+            "i": {
+                "item": "minecraft:iron_ingot"
+            },
+            "t": {
+                "item": "es:backpack_template"
+            }
+        },
+        "unlock": {
+            "context": "AlwaysUnlocked"
+        },
+        "result": {
+            "item": "es:backpack_upgrade_iron",
+            "count": 1
+        }
+    }
+}
