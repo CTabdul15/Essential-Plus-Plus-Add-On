@@ -1,5 +1,4 @@
-<p align="center"><img src="images/01-hero.png" alt="Essential++" width="850"></p>
-
+<p align="center"><img src="images/hero.png" alt="Essential++" width="850"></p>
 
 **Essential++** is an all-in-one quality-of-life add-on for Minecraft Bedrock. Every feature is a module you can turn on or off and configure in an in-game menu.
 
